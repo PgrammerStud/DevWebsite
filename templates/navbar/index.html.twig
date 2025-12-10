@@ -1,0 +1,121 @@
+
+<header>
+
+  <div class="header-content">
+
+    {% set pageHeaders = {
+    'app_dashboard': {'title': 'Dashboard', 'icon': 'image/Overviews.png'},
+    'app_orders': {'title': 'Orders', 'icon': 'image/order.png'},
+    'app_deliveries': {'title': 'Deliveries', 'icon': 'image/delivery.png'},
+    'app_stocks': {'title': 'Stocks', 'icon': 'image/stock.png'},
+    'app_product_index': {'title': 'Products', 'icon': 'image/product.png'},
+    'app_bakeitforward': {'title': 'Bake It Forward', 'icon': 'image/bakeitforward.png'},
+    'app_announcements': {'title': 'Announcements', 'icon': 'image/announcements.png'},
+    'app_users': {'title': 'Users', 'icon': 'image/user.png'},
+    'app_staff': {'title': 'Staff', 'icon': 'image/staff.png'},
+    'app_reports': {'title': 'Reports', 'icon': 'image/report.png'}
+} %}
+
+{% set current = pageHeaders[app.request.attributes.get('_route')] 
+                 |default({'title': 'Dashboard', 'icon': 'image/Overviews.png'}) %}
+
+<h1 class="page-header">
+    <img src="{{ asset(current.icon) }}" alt="Icon" class="header-icon">
+    <span class="header-title">{{ current.title }}</span>
+</h1>
+
+    <!-- Search bar -->
+    <div class="header-search">
+      <input type="text" placeholder="Search">
+      <button class="search-btn">
+        <img src="{{ asset('image/search.png') }}" alt="Search">
+      </button>
+    </div>
+    <img src="{{ asset('image/userslogo.png') }}" alt="Logo" class="header-logo" id= "profileIcon">
+
+<div class="profile-dropdown" id="profileMenu">
+    <ul>
+        <li>
+            <img src="{{ asset('image/userslogo.png') }}" alt="Profile Icon" class="dropdown-icon">
+            My Profile
+        </li>
+        <li>
+            <img src="{{ asset('image/feedback.png') }}" alt="Feedback Icon" class="dropdown-icon">
+            Feedback
+        </li>
+        <li>
+            <img src="{{ asset('image/settings.png') }}" alt="Settings Icon" class="dropdown-icon">
+            Settings
+        </li>
+        <li class="logout">
+            <img src="{{ asset('image/log out.png') }}" alt="Logout Icon" class="dropdown-icon">
+            Log out
+        </li>
+    </ul>
+</div>
+    
+    <img src="{{ asset('image/notif.png') }}" alt="Logo" class="header-notif">
+  </div>
+</header>
+
+<div class="sidebar">
+    <img src="{{ asset('image/monochrome.png') }}" alt="Catalbas Bakery Logo" class="logo">
+ {# <div class= "move"> #}
+  <a href="{{ path('app_dashboard') }}"
+     class="{{ app.current_route == 'app_dashboard' ? 'active' : '' }}">
+      <img src="{{ asset('image/Overviews.png') }}" class="nav-icon">
+      <span>Overview</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/order.png') }}" class="nav-icon">
+      <span>Orders</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/delivery.png') }}" class="nav-icon">
+      <span>Deliveries</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/stock.png') }}" class="nav-icon">
+      <span>Stocks</span>
+  </a>
+
+  <a href="{{ path('app_product_index') }}"
+     class="{{ app.current_route == 'app_product_index' ? 'active' : '' }}">
+      <img src="{{ asset('image/product.png') }}" class="nav-icon">
+      <span>Products</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/bakeitforward.png') }}" class="nav-icon">
+      <span>Bake It Forward</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/announcements.png') }}" class="nav-icon">
+      <span>Announcements</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/user.png') }}" class="nav-icon">
+      <span>Users</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/staff.png') }}" class="nav-icon">
+      <span>Staff</span>
+  </a>
+
+  <a href="#">
+      <img src="{{ asset('image/report.png') }}" class="nav-icon">
+      <span>Reports</span>
+  </a>
+
+{# </div> #}
+
+</div>
+
+
+

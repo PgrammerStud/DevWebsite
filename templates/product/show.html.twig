@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/product_show.css') }}">
+{% endblock %}
+
+
+{% block body %}
+
+<div class="product-card">
+    <h1>{{ product.name }}</h1>
+
+    <div class="product-layout">
+        
+        <!-- Product Image -->
+        <div class="product-image">
+            <img src="{{ asset('image/' ~ product.imageUrl) }}" 
+                 alt="{{ product.name }}">
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+            <p><strong>ID:</strong> {{ product.id }}</p>
+            <p><strong>Description:</strong> {{ product.description }}</p>
+            <p><strong>Price:</strong> ₱{{ product.price }}</p>
+            <p><strong>Image URL:</strong> {{ product.imageUrl }}</p>
+            <p><strong>Created:</strong> {{ product.createdAt ? product.createdAt|date('Y-m-d H:i:s') : '' }}</p>
+            <p><strong>Updated:</strong> {{ product.updatedAt ? product.updatedAt|date('Y-m-d H:i:s') : '' }}</p>
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="product-actions">
+        <a href="{{ path('app_product_index') }}" class="btn btn-secondary">⬅ Back to List</a>
+        <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-primary">✏ Edit</a>
+        {{ include('product/_delete_form.html.twig') }}
+    </div>
+</div>
+
+    {# {{ include('product/_delete_form.html.twig') }} #}
+{% endblock %}

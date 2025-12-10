@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalbas Bakery - Admin Dashboard{% endblock %}
+
+{% block body %}
+
+<div class="main">
+    
+  <h2>Welcome Admin 👋 Your system is ready!</h2>
+
+  <!-- Overview Stats -->
+  <div class="stats">
+    <div class="stat-box"><h3>Total Orders Today</h3><h2>No Data</h2></div>
+    <div class="stat-box"><h3>Sales Revenue</h3><h2>No Data</h2></div>
+    <div class="stat-box"><h3>Bake It Forward</h3><h2>No Data</h2></div>
+    <div class="stat-box"><h3>Pending Deliveries</h3><h2>No Data</h2></div>
+  </div>
+
+  <!-- Orders -->
+  <div class="card">
+    <h3>Recent Orders</h3>
+    <p class="no-data">No orders yet. Once customers start ordering, they’ll appear here.</p>
+  </div>
+
+  <!-- Inventory -->
+  <div class="card">
+    <h3>Inventory Status</h3>
+    <p class="no-data">No stock data available yet.</p>
+  </div>
+
+  <!-- Bake It Forward -->
+  <div class="card">
+    <h3>Bake It Forward Donations</h3>
+    <p class="no-data">No donations yet. Your first campaign will appear here.</p>
+  </div>
+
+  <!-- Products -->
+  <div class="card">
+    <h3>Featured Products</h3>
+    <p class="no-data">No products to display yet.</p>
+  </div>
+
+  <!-- Announcements -->
+  <div class="card">
+    <h3>Announcements</h3>
+    <p class="no-data">No announcements yet.</p>
+  </div>
+
+  <!-- Customers -->
+  <div class="card">
+    <h3>Top Customers</h3>
+    <p class="no-data">No customer data available yet.</p>
+  </div>
+
+  <!-- Reports -->
+  <div class="card">
+    <h3>Reports</h3>
+    <p class="no-data">No reports generated yet.</p>
+  </div>
+</div>
+
+{% endblock %}

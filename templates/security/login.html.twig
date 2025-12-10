@@ -1,0 +1,256 @@
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+<style>
+  /* ===========================
+     Fonts & Core Variables
+     =========================== */
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@400;600&display=swap');
+
+  :root{
+      --bg: #b66b22;           /* outer background brown */
+      --card-bg: #fbf7f5;      /* inner card */
+      --brand-dark: #3b2416;   /* text / icons */
+      --accent: #dd8928;       /* highlight / headings */
+      --cta: #df9c55;          /* button color */
+      --input-border: #cbbdb6;
+      --shadow: 0 8px 24px rgba(0,0,0,0.35);
+      --radius: 10px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Open Sans", Arial, sans-serif;
+      background: #2b2b2b; /* thin border around whole page like screenshot */
+    }
+
+    /* Outer colored background */
+    .bg-wrap{
+      background: var(--bg);
+      min-height:100vh;
+      padding: 48px; /* space to show dark border around card */
+      box-sizing: border-box;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Card */
+    .login-card{
+      width: 520px;
+      max-width: calc(100% - 48px);
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 36px 46px;
+      box-sizing: border-box;
+    }
+
+    /* Logo */
+    .logo-wrap{
+      display:flex;
+      justify-content:center;
+      margin-bottom: 18px;
+    }
+    .logo-wrap img{
+      width: 140px;
+      height: auto;
+      object-fit: contain;
+      display:block;
+    }
+
+    /* Labels with icons row */
+    .field{
+      margin-bottom: 14px;
+    }
+
+    label{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--brand-dark);
+      font-weight:600;
+      font-size: 0.95rem;
+      margin-bottom:6px;
+    }
+
+    /* icon squares (using emoji / fallback) */
+    .icon{
+      display:inline-flex;
+      width:18px;
+      justify-content:center;
+      align-items:center;
+      color:var(--brand-dark);
+      font-size:16px;
+      line-height:1;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"]{
+      width:100%;
+      padding:14px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--input-border);
+      background: transparent;
+      box-sizing:border-box;
+      font-size:0.95rem;
+      color:var(--brand-dark);
+    }
+
+    input::placeholder{
+      color:#b7a69f;
+      text-transform:uppercase;
+      font-size:0.85rem;
+      letter-spacing:1px;
+    }
+
+    input:focus{
+      outline:none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 6px rgba(221,137,40,0.08);
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:8px;
+      margin-bottom:10px;
+    }
+
+    .remember{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--brand-dark);
+      font-size:0.95rem;
+    }
+
+    .remember input{ width:16px; height:16px; }
+
+    /* Button */
+    .cta{
+      display:block;
+      width:200px;
+      margin:18px auto 8px;
+      padding:12px 20px;
+      border-radius:16px;
+      text-align:center;
+      background: var(--cta);
+      color: #2e1c10;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.06) inset;
+      transition: transform .08s ease, background .15s;
+    }
+
+    .cta:hover{ transform: translateY(-1px); background: #e0a764; }
+
+    .helper{
+      text-align:center;
+      margin-top:8px;
+      color:var(--brand-dark);
+      font-size:0.95rem;
+    }
+
+    .helper a{
+      color:#1a9bdf;
+      text-decoration:none;
+      font-weight:600;
+      margin-left:6px;
+    }
+
+    /* error & logged in messages */
+    .message{
+      margin-bottom:12px;
+      font-size:0.95rem;
+      color:var(--brand-dark);
+      text-align:left;
+    }
+    .error{ color: #b00020; }
+
+    /* small screens */
+    @media (max-width:560px){
+      .login-card{ padding:24px; width:100%; }
+      .logo-wrap img{ width:120px; }
+      .cta{ width:100%; border-radius:12px; }
+    }
+</style>
+
+<div class="bg-wrap">
+    <div class="login-card" role="main" aria-labelledby="login-heading">
+
+      <div class="logo-wrap">
+        {# Use your logo asset. If your logo file name differs, update the path. #}
+        <img src="{{ asset('image/logo.png') }}" alt="Catalbas Bakery logo">
+      </div>
+
+      {# Heading hidden visually in screenshot; include for accessibility #}
+      <h1 id="login-heading" style="display:none">Catalbas Bakery - Login</h1>
+
+      {# Error message (keeps original behavior) #}
+      {% if error %}
+        <div class="message error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+      {% endif %}
+
+      {# If logged in show message and logout link (original behavior preserved) #}
+      {% if app.user %}
+        <div class="message">
+          You are logged in as <strong>{{ app.user.userIdentifier }}</strong>,
+          <a href="{{ path('app_logout') }}" style="color:var(--accent); text-decoration:none; font-weight:700">Logout</a>
+        </div>
+      {% endif %}
+
+      <form method="post" autocomplete="on" novalidate>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <div class="field">
+          <label for="inputEmail">
+            <span class="icon">✉️</span>
+            EMAIL
+          </label>
+          <input
+            id="inputEmail"
+            type="email"
+            name="_username"
+            value="{{ last_username }}"
+            placeholder="ENTER EMAIL"
+            required
+            autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="inputPassword">
+            <span class="icon"></span>
+            PASSWORD
+          </label>
+          <input
+            id="inputPassword"
+            type="password"
+            name="_password"
+            placeholder="ENTER PASSWORD"
+            required
+            autocomplete="current-password" />
+        </div>
+
+        <div class="row" style="justify-content:flex-start;">
+          <label class="remember">
+            <input type="checkbox" name="_remember_me" id="remember_me" {% if app.request.cookies.get('REMEMBERME') %}checked{% endif %}>
+            Remember me
+          </label>
+        </div>
+
+        <button type="submit" class="cta">LOG IN</button>
+
+        <div class="helper">
+          No account yet?
+          <a href="{{ path('app_register') ?? '#' }}">Register here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

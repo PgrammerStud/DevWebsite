@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: bakery_root_password
+      MYSQL_DATABASE: bakery_db
+      MYSQL_USER: bakery_system_user
+      MYSQL_PASSWORD: bakery_system_password
+    ports:
+      - "3310:3306"  
+    volumes:
+      - mysql_data_bakery:/var/lib/mysql
+    networks:
+      - bakery_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PASSWORD: bakery_system_password
+    ports:
+      - "8083:80"    
+    depends_on:
+      - mysql
+    networks:
+      - bakery_network
+
+volumes:
+  mysql_data_bakery:
+
+networks:
+  bakery_network:
+  

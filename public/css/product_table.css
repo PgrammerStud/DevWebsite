@@ -1,0 +1,76 @@
+/* public/css/product_table.css */
+
+/* Style the table */
+.table-container {
+    max-width: 1200px;   /* Adjust width to fit your page */
+    margin: 20px auto;   /* Center horizontally and add some top/bottom margin */
+}
+
+#productTable th, #productTable td {
+    padding: 5px;        /* Reduce cell padding */
+    font-size: 14px;     /* Reduce font size */
+}
+
+#productTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#productTable th, #productTable td {
+    padding: 10px;
+    text-align: left;
+}
+
+#productTable th {
+    background-color: #3b2416; /* Bootstrap primary color */
+    color: white;
+}
+
+#productTable tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Style image cells */
+.product-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Style action links */
+#productTable a {
+    margin-right: 5px;
+    text-decoration: none;
+    color: #007BFF;
+}
+
+#productTable a:hover {
+    text-decoration: underline;
+}
+
+/* Optional: style pagination/search box */
+.dataTables_wrapper .dataTables_filter input {
+    padding: 5px;
+    margin-left: 5px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 5px 10px;
+    margin: 2px;
+}
+
+.product-image {
+    width: 40px;        /* width of the image */
+    height: 40px;       /* height of the image */
+    object-fit: cover;  /* crop and keep aspect ratio */
+    border-radius: 5px; /* optional: rounded corners */
+    display: block;
+    margin: 0 auto;     /* center the image in the cell */
+}
+
+h1 {
+
+    color: #3b2416;
+    text-align: center;
+}

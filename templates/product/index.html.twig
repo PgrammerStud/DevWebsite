@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product index{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/product_table.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="main">
+<div class="table-container">
+ <h1>Product List</h1>
+    <table id="productTable" class="display">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Image URL</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.price }}</td>
+                <td>
+                {% if product.imageUrl %}
+                    <img class='product-image' src="{{ asset('image/' ~ product.imageUrl) }}" alt="{{ product.name }}">
+                {% else %}
+                    No image
+                {% endif %}
+            </td>
+                <td>{{ product.createdAt ? product.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ product.updatedAt ? product.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_product_show', {'id': product.id}) }}">show</a>
+                    <a href="{{ path('app_product_edit', {'id': product.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">No records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+     <a href="{{ path('app_product_new') }}">Create new</a>
+</div>
+    
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        $(document).ready(function() {
+            $('#productTable').DataTable({
+                "pageLength": 10,       // Number of rows per page
+                "order": [[0, "asc"]],  // Default order by first column (ID)
+                "columnDefs": [
+                    { "orderable": false, "targets": 7 } // Disable sorting on Actions column
+                ]
+            });
+        });
+    </script>
+
+
+    </div>
+{% endblock %}

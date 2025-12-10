@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/product_form.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="product-form-container">
+        <h1>Edit Product</h1>
+
+        {{ include('product/_form.html.twig', {'button_label': 'Update'}) }}
+
+        <a href="{{ path('app_product_index') }}">back to list</a>
+
+        {{ include('product/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

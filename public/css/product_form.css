@@ -1,0 +1,56 @@
+/* Style the form container */
+.product-form-container {
+    max-width: 600px;      /* limit width */
+    margin: 20px auto;     /* center horizontally with top/bottom spacing */
+    padding: 20px;
+    background-color: #f8f9fa;  /* light gray background */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Style form labels */
+.product-form-container label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+/* Style input, textarea, select */
+.product-form-container input,
+.product-form-container textarea,
+.product-form-container select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Style submit/update button */
+.product-form-container button {
+    background-color: #007BFF;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.product-form-container button:hover {
+    background-color: #0056b3;
+}
+
+/* Style links */
+.product-form-container a {
+    text-decoration: none;
+    color: #007BFF;
+    margin-left: 10px;
+}
+
+.product-form-container a:hover {
+    text-decoration: underline;
+}
